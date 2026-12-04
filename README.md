@@ -21,6 +21,7 @@ python3 -c "from word_frequency import longest_words; print(longest_words('go st
 - Content ranking with top_content_words(text, limit)
 - Longest words with longest_words(text, limit)
 - CSV export with export_csv(text, path, limit, content_only)
+- Reading time estimates with reading_time(text, wpm)
 
 ## Tests
 
