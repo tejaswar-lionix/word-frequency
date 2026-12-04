@@ -92,3 +92,17 @@ def lexical_diversity(text):
     if not words:
         return 0.0
     return round(len(set(words)) / len(words), 3)
+
+
+def reading_time(text, wpm=200):
+    """Estimate reading time from the token count at a words-per-minute rate."""
+    if wpm <= 0:
+        raise ValueError("wpm must be greater than 0")
+    words = len(tokenize(text))
+    seconds = round(words / wpm * 60)
+    return {
+        "words": words,
+        "wpm": wpm,
+        "seconds": seconds,
+        "minutes": round(seconds / 60, 2),
+    }
