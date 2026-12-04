@@ -185,5 +185,40 @@ class LexicalDiversityTests(unittest.TestCase):
         self.assertEqual(lexical_diversity(""), 0.0)
 
 
+class ReadingTimeTests(unittest.TestCase):
+    def test_four_hundred_words_at_two_hundred_wpm(self):
+        from word_frequency import reading_time
+
+        result = reading_time(" ".join(["word"] * 400))
+        self.assertEqual(result["words"], 400)
+        self.assertEqual(result["seconds"], 120)
+        self.assertEqual(result["minutes"], 2.0)
+
+    def test_empty_text(self):
+        from word_frequency import reading_time
+
+        self.assertEqual(
+            reading_time(""),
+            {"words": 0, "wpm": 200, "seconds": 0, "minutes": 0.0},
+        )
+
+    def test_invalid_wpm(self):
+        from word_frequency import reading_time
+
+        with self.assertRaises(ValueError):
+            reading_time("some text", 0)
+        with self.assertRaises(ValueError):
+            reading_time("some text", -100)
+
+    def test_punctuation_tokenization(self):
+        from word_frequency import reading_time, tokenize
+
+        text = "Hello, world! It's a test."
+        result = reading_time(text, 100)
+        self.assertEqual(result["words"], len(tokenize(text)))
+        self.assertEqual(result["words"], 5)
+        self.assertEqual(result["seconds"], 3)
+
+
 if __name__ == "__main__":
     unittest.main()
